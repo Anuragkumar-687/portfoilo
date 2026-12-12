@@ -159,6 +159,7 @@ export function ProjectsSection() {
     <section id="work" className="section">
       <div className="container-page">
         <SectionHeading
+          index={1}
           eyebrow="Selected work"
           title="Software people pay to use"
           lead="Built for a real company with paying customers, not for a portfolio. Every link below opens the running product, so you can judge the work before you hire me."

@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono, Instrument_Serif } from 'next/font/google';
 import { siteConfig, siteUrl } from '@/lib/constants';
 
 /**
@@ -11,6 +11,20 @@ import { siteConfig, siteUrl } from '@/lib/constants';
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+/**
+ * The display face. A sans headline plus sans body is the default every
+ * generated page lands on; setting the display type in a serif against
+ * monospace labels is what makes the page read as designed rather than
+ * assembled. Used only for the h1 and section titles.
+ */
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -131,7 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} dark`}
       suppressHydrationWarning
     >
       <head>

@@ -47,7 +47,7 @@ export function AboutSection() {
   return (
     <section id="about" className="section">
       <div className="container-page">
-        <SectionHeading eyebrow="About" title="Background" />
+        <SectionHeading index={6} eyebrow="About" title="Background" />
 
         {/* Row 1: bio and education, paired so neither side is left empty */}
         <div className="grid gap-s5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-s6">
@@ -74,7 +74,7 @@ export function AboutSection() {
 
             <Reveal>
               <p className="mt-s3 leading-relaxed text-[var(--text-secondary)]">
-                Alongside that, 430+ solved problems and a 1558 contest rating on LeetCode
+                Alongside that, 450+ solved problems and a 1558 contest rating on LeetCode
                 keep the fundamentals sharp. I care about software that is reliable and
                 fast, and that solves a problem somebody actually has.
               </p>

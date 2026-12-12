@@ -34,11 +34,11 @@ export function HeroSection() {
               </p>
 
               <h1
-                className="animate-rise mt-s3 text-4xl font-semibold tracking-[-0.035em]"
+                className="display animate-rise mt-s3 text-5xl"
                 style={{ animationDelay: '60ms' }}
               >
                 I build full-stack products, and the{' '}
-                <span className="text-[var(--primary)]">AI that runs inside</span> them.
+                <em className="display-em">AI that runs inside</em> them.
               </h1>
 
               <p
@@ -99,19 +99,23 @@ export function HeroSection() {
               className="animate-fade relative mx-auto w-full max-w-[360px] lg:mx-0 lg:ml-auto"
               style={{ animationDelay: '160ms' }}
             >
-              <div className="card relative aspect-[4/5] overflow-hidden">
+              {/* No frame. A card around a headshot is the giveaway of a
+                  template; letting the figure stand on the page and fade out
+                  at the base is what the portfolios worth copying do. */}
+              <div className="portrait relative aspect-[4/5]">
+                <div className="portrait-glow" aria-hidden />
                 <Image
-                  src="/images/profile-pic.webp"
-                  alt="Anurag Kumar, software developer specialising in backend engineering"
+                  src="/images/profile-cutout.webp"
+                  alt="Anurag Kumar, full stack developer and AI engineer"
                   fill
                   priority
                   sizes="(max-width: 1024px) 360px, 400px"
-                  className="object-cover object-center"
+                  className="portrait-img object-contain object-bottom"
                 />
               </div>
 
-              <div className="card absolute bottom-s2 left-s2 !rounded-xl px-s3 py-s2 backdrop-blur-md">
-                <p className="metric-value !text-xl"><CountUp value="430+" /></p>
+              <div className="card absolute bottom-0 left-0 !rounded-xl px-s3 py-s2 backdrop-blur-md">
+                <p className="metric-value !text-xl"><CountUp value="450+" /></p>
                 <p className="metric-label mt-1">DSA problems · 1558 rating</p>
               </div>
             </div>

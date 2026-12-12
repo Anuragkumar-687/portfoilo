@@ -25,6 +25,7 @@ export function SkillsSection() {
     <section id="skills" className="section">
       <div className="container-page">
         <SectionHeading
+          index={5}
           eyebrow="Capabilities"
           title="The stack I reach for"
           lead="Grouped by the job each one does."

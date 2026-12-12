@@ -23,6 +23,7 @@ export function OpenSourceSection() {
 
       <div className="container-page relative">
         <SectionHeading
+          index={4}
           eyebrow="Open source"
           title="Contributing to infrastructure others run in production"
           lead="Merged and ongoing pull requests to distributed-systems and cloud-native projects, written inside codebases I do not own, to standards I did not set."
@@ -39,7 +40,7 @@ export function OpenSourceSection() {
         />
 
         <div className="grid gap-s3 md:grid-cols-2">
-          {openSource.map((project, i) => (
+          {openSource.map((project) => (
             <Reveal key={project.name}>
               <a
                 href={project.href}
@@ -48,7 +49,20 @@ export function OpenSourceSection() {
                 className="card card-interactive group flex h-full flex-col p-s3 md:p-s4"
               >
                 <div className="flex items-start justify-between gap-s2">
-                  <h3 className="text-xl font-semibold">{project.name}</h3>
+                  <div className="min-w-0">
+                    <h3 className="text-xl font-semibold">
+                      {project.name}
+                      {project.org && (
+                        <span className="ml-1.5 text-sm font-normal text-[var(--text-muted)]">
+                          {project.org}
+                        </span>
+                      )}
+                    </h3>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-s2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                      <span className="text-[var(--primary)]">{project.prs}</span>
+                      <span>{project.period}</span>
+                    </p>
+                  </div>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--primary)]" />
                 </div>
 
@@ -56,10 +70,16 @@ export function OpenSourceSection() {
                   {project.description}
                 </p>
 
-                <p className="mt-s2 flex gap-s1 text-sm text-[var(--text)]">
-                  <GitPullRequest className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]" />
-                  <span>{project.contribution}</span>
-                </p>
+                {/* The specific fixes, not a summary of them. A reviewer can
+                    tell real upstream work from a drive-by at a glance. */}
+                <ul className="mt-s3 space-y-s2">
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex gap-s1 text-sm leading-relaxed text-[var(--text)]">
+                      <GitPullRequest className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--primary)]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
                 <div className="mt-auto flex flex-wrap gap-1.5 pt-s3">
                   {project.areas.map((area) => (

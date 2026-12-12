@@ -34,6 +34,10 @@
   --primary-soft: rgba(245, 74, 92, 0.12);
   --primary-line: rgba(245, 74, 92, 0.3);
   --primary-glow: 0 6px 24px rgba(245, 74, 92, 0.3);
+  /* Two stops of the hero portrait's halo, kept with the accent so the
+     red is defined once. */
+  --primary-haze: rgba(245, 74, 92, 0.18);
+  --primary-haze-faint: rgba(245, 74, 92, 0.07);
 
   /* Secondary — reserved for the rare second voice. */
   --secondary: #f54a5c;
@@ -215,11 +219,53 @@
   opacity: 0.6;
 }
 
+/* Numbered chapter marker: 01 / SELECTED WORK, with a rule running to the
+   right edge. Gives the page a spine you can feel while scrolling. */
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.chapter-no {
+  color: var(--primary);
+}
+
+.chapter::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
 .section-title {
-  font-size: var(--text-3xl);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  max-width: 20ch;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--text-4xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  max-width: 18ch;
+}
+
+/* The one phrase a section turns on, set in italic. Used once per heading. */
+.section-title em,
+.display-em {
+  font-style: italic;
+  color: var(--primary);
+}
+
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
 }
 
 .section-lead {
@@ -808,4 +854,29 @@
     right: var(--space-2);
     bottom: var(--space-2);
   }
+}
+
+/* ── Hero portrait ───────────────────────────────────────────────────────
+   The figure is a transparent cutout, so it stands on the page rather than
+   sitting in a frame. A low accent glow separates him from the background
+   and the base fades out, which is what stops it reading as a pasted-in
+   headshot. */
+.portrait-img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
+  filter: contrast(1.06) saturate(0.92);
+}
+
+.portrait-glow {
+  position: absolute;
+  inset: 12% -6% 6% -6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    var(--primary-haze) 0%,
+    var(--primary-haze-faint) 42%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  pointer-events: none;
 }

@@ -56,8 +56,8 @@ export const siteConfig = {
 // The four numbers a recruiter should register in the first five seconds.
 export const proofStats = [
   { value: '2', label: 'Engineering internships', detail: 'Backend & full stack' },
-  { value: '430+', label: 'DSA problems solved', detail: '1558 contest rating' },
-  { value: '2', label: 'Open-source projects', detail: 'Merged PRs upstream' },
+  { value: '450+', label: 'DSA problems solved', detail: '1558 contest rating' },
+  { value: '10', label: 'Merged PRs upstream', detail: 'Apicurio Registry & OpenEverest' },
   { value: '85%', label: 'Manual effort removed', detail: 'StaySync automation' },
 ] as const;
 
@@ -84,7 +84,7 @@ export const experience: Experience[] = [
     company: 'Bizowl',
     companyNote: 'WhiteSense Pvt. Ltd.',
     location: 'Remote',
-    period: 'May 2026 to October 2026',
+    period: 'May 2026 to November 2026',
     summary:
       'Owned full-stack development across four production apps, shipping 50+ merged pull requests to software used by more than a thousand people.',
     highlights: [
@@ -278,8 +278,14 @@ export const projects: Project[] = [
 // ─── Open source ──────────────────────────────────────────────────────────────
 export type OpenSourceProject = {
   name: string;
+  /** The owning organisation, where it is a name worth seeing. */
+  org?: string;
   description: string;
-  contribution: string;
+  period: string;
+  /** Merged, not opened. The distinction is the whole point. */
+  prs: string;
+  /** The actual fixes. Vague contribution lines persuade nobody. */
+  highlights: string[];
   areas: string[];
   href: string;
 };
@@ -287,20 +293,31 @@ export type OpenSourceProject = {
 export const openSource: OpenSourceProject[] = [
   {
     name: 'Apicurio Registry',
+    org: 'Red Hat',
     description:
       'A datastore for standard event schemas and API designs, used to decouple structure from content in event-driven architectures.',
-    contribution:
-      'Merged and ongoing pull requests across backend infrastructure and event sourcing.',
-    areas: ['Distributed Systems', 'Event Sourcing', 'Backend Infrastructure'],
+    period: 'July 2026 to present',
+    prs: '5 merged PRs',
+    highlights: [
+      'Fixed contract rulesets and audit logs that skipped the Kafka journal, so they never replicated across registry nodes.',
+      'Moved contract events into the storage layer as replay-safe journal messages, so every node publishes and applies them.',
+      "Fixed embedded schemas being extracted only on an artifact's first version, and shipped new Java tests with every merged PR.",
+    ],
+    areas: ['Java', 'Quarkus', 'Kafka', 'Distributed Systems'],
     href: 'https://github.com/Apicurio/apicurio-registry/issues?q=author:Anuragkumar-687',
   },
   {
     name: 'OpenEverest',
     description:
       'Cloud-native infrastructure tooling for running and operating production database workloads on Kubernetes.',
-    contribution:
-      'Contributions spanning Kubernetes manifests, cloud-native tooling and backend services.',
-    areas: ['Kubernetes', 'Cloud Native', 'Helm'],
+    period: 'July 2026 to present',
+    prs: '5 merged PRs',
+    highlights: [
+      'Fixed an auth bug where failed token-blocklist writes reported success, leaving revoked access tokens valid until they expired.',
+      'Fixed a Kubernetes controller reporting ready before its cache had synced, making it wait for informer sync, with tests.',
+      'Fixed a plugin version check that never ran, so the UI now blocks incompatible plugins, with unit tests for the edge cases.',
+    ],
+    areas: ['Go', 'Kubernetes', 'TypeScript', 'Cloud Native'],
     href: 'https://github.com/openeverest/openeverest/issues?q=author:Anuragkumar-687',
   },
 ];
@@ -384,18 +401,18 @@ export type Achievement = {
 export const achievements: Achievement[] = [
   {
     id: 'leetcode',
-    title: 'LeetCode: 430+ problems, 1558 rating',
-    metric: '430+',
+    title: 'LeetCode: 450+ problems, 1558 rating',
+    metric: '450+',
     description:
-      'Solved 430+ problems and reached a contest rating of 1558, sharpening algorithmic problem-solving, optimisation and debugging.',
+      'Solved 450+ problems and reached a contest rating of 1558, sharpening algorithmic problem-solving, optimisation and debugging.',
     href: 'https://leetcode.com/u/Anurag_Kumar2005/',
   },
   {
     id: 'open-source',
     title: 'Open Source Contributor',
-    metric: '2 projects',
+    metric: '10 merged PRs',
     description:
-      'Merged and ongoing pull requests to Apicurio Registry and OpenEverest, covering distributed systems, event sourcing, backend infrastructure, Kubernetes and cloud-native development.',
+      "Ten pull requests merged upstream into Red Hat's Apicurio Registry and into OpenEverest, fixing Kafka journal replication, a token-blocklist auth bug and a Kubernetes controller race, each shipped with tests.",
     href: 'https://github.com/Anuragkumar-687',
   },
   {
@@ -411,6 +428,23 @@ export const achievements: Achievement[] = [
     metric: '1st place',
     description:
       'Won a coding-based technical treasure hunt built around Git, Linux, debugging and problem-solving challenges.',
+  },
+  // Two WeMakeDevs hackathons back to back in November 2026. Both were
+  // ship-in-four-days formats on unfamiliar infrastructure, which is the
+  // part worth showing: the certificates are for taking part, not winning.
+  {
+    id: 'toggle-wars',
+    title: 'Toggle Wars: Flagsmith Experimentation Hackathon',
+    metric: 'Nov 2026',
+    description:
+      'Built on Flagsmith in a four-day WeMakeDevs hackathon, working with feature flags, staged rollouts and experimentation against a live SDK.',
+  },
+  {
+    id: 'flip-the-switch',
+    title: 'Flip the Switch Hackathon',
+    metric: 'Nov 2026',
+    description:
+      'Shipped in four days at the WeMakeDevs and DevTools Academy hackathon powered by Switch AI, building against an unfamiliar AI toolchain under a deadline.',
   },
 ];
 

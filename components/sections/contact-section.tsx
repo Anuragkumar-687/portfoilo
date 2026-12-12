@@ -60,6 +60,7 @@ export function ContactSection() {
     <section id="contact" className="section">
       <div className="container-page">
         <SectionHeading
+          index={7}
           eyebrow="Contact"
           title="Tell me what you need built"
           lead={siteConfig.availability}

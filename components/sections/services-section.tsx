@@ -16,6 +16,7 @@ export function ServicesSection() {
     <section id="services" className="section">
       <div className="container-page">
         <SectionHeading
+          index={2}
           eyebrow="Work with me"
           title="What you can hand over"
           lead="Three things clients hand me most often. Each one I take from the first conversation to something running in production."

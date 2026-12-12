@@ -13,6 +13,7 @@ export function ExperienceSection() {
     <section id="experience" className="section">
       <div className="container-page">
         <SectionHeading
+          index={3}
           eyebrow="Experience"
           title="Shipped inside real engineering teams"
           lead="Two internships on production codebases: four live apps, 50+ merged pull requests, and the security and reliability bugs nobody else had caught."
