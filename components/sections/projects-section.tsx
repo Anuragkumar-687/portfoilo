@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { projects, siteConfig, type Project } from '@/lib/constants';
@@ -45,7 +45,7 @@ function ProjectCard({ project }: { project: Project }) {
 
         {/* Title row */}
         <div className="flex items-baseline justify-between gap-s2">
-          <h3 className="truncate text-xl font-semibold tracking-[-0.02em]">
+          <h3 className="display truncate text-2xl">
             {project.title}
           </h3>
           {project.period && (
@@ -67,10 +67,7 @@ function ProjectCard({ project }: { project: Project }) {
               key={point}
               className="flex gap-s1 text-[13px] leading-snug text-[var(--text-secondary)]"
             >
-              <span
-                aria-hidden
-                className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[var(--primary)]"
-              />
+              <span aria-hidden className="mt-[9px] h-px w-2.5 shrink-0 bg-[var(--primary)]" />
               <span>{point}</span>
             </li>
           ))}
@@ -94,7 +91,7 @@ function ProjectCard({ project }: { project: Project }) {
             >
               <dt className="sr-only">{metric.label}</dt>
               <dd>
-                <span className="block text-lg font-semibold leading-none text-[var(--primary)]">
+                <span className="display block text-2xl leading-none text-[var(--text)]">
                   {metric.value}
                 </span>
                 <span className="mt-1 block text-[11px] leading-tight text-[var(--text-muted)]">
@@ -106,22 +103,20 @@ function ProjectCard({ project }: { project: Project }) {
         </dl>
 
         {/* Actions pinned to the bottom edge of every card */}
-        <div className="mt-auto flex gap-s1 pt-s3">
+        <div className="mt-auto flex flex-wrap gap-x-s3 gap-y-s1 pt-s3">
           {project.links ? (
             // Products that ship across several public surfaces get one button
             // each, so a client can open the actual thing rather than a repo.
-            project.links.map((l, i) => (
+            project.links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                className={`btn !h-9 min-w-0 flex-1 !px-2 !text-xs ${
-                  i === 0 ? 'btn-primary' : 'btn-secondary'
-                }`}
+                className="project-link"
               >
-                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{l.label}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
               </a>
             ))
           ) : (
@@ -131,9 +126,9 @@ function ProjectCard({ project }: { project: Project }) {
                   href={project.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-primary !h-9 flex-1 !text-xs"
+                  className="project-link"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" /> Live site
+                  Live site <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               )}
               {project.repo && (
@@ -141,9 +136,9 @@ function ProjectCard({ project }: { project: Project }) {
                   href={project.repo}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-secondary !h-9 flex-1 !text-xs"
+                  className="project-link"
                 >
-                  <Github className="h-3.5 w-3.5" /> Source
+                  Source <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               )}
             </>
@@ -161,6 +156,7 @@ export function ProjectsSection() {
         <SectionHeading
           index={1}
           eyebrow="Selected work"
+          note="Built. Shipped. Running in production."
           title="Software people pay to use"
           lead="Built for a real company with paying customers, not for a portfolio. Every link below opens the running product, so you can judge the work before you hire me."
           action={

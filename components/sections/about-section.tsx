@@ -47,7 +47,8 @@ export function AboutSection() {
   return (
     <section id="about" className="section">
       <div className="container-page">
-        <SectionHeading index={6} eyebrow="About" title="Background" />
+        <SectionHeading index={6} eyebrow="About"
+          note="The person behind the work." title="Background" />
 
         {/* Row 1: bio and education, paired so neither side is left empty */}
         <div className="grid gap-s5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-s6">

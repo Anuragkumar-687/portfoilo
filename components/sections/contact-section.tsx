@@ -62,6 +62,7 @@ export function ContactSection() {
         <SectionHeading
           index={7}
           eyebrow="Contact"
+          note="Open to freelance and full-time."
           title="Tell me what you need built"
           lead={siteConfig.availability}
         />

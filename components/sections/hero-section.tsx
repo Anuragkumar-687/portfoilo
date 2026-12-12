@@ -2,7 +2,6 @@ import Image from 'next/image';
 import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
 import { siteConfig, proofStats, toolchain } from '@/lib/constants';
 import { CountUp } from '@/components/ui/count-up';
-import { HeroBackdrop } from '@/components/ui/hero-backdrop';
 
 /**
  * Server component on purpose: the headline, the proof numbers and the CTAs are
@@ -20,9 +19,7 @@ export function HeroSection() {
   return (
     <>
       <section id="home" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pb-s6 pt-s8">
-        <HeroBackdrop />
         <div aria-hidden className="pointer-events-none absolute inset-0 spotlight" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 grid-texture" />
 
         <div className="container-page relative pt-s5">
           <div className="grid items-center gap-s5 lg:grid-cols-[1.15fr_0.85fr]">

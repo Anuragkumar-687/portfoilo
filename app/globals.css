@@ -17,35 +17,32 @@
 
   /* Background family — warm dark grey, not pure black. The page is built from
      alternating bands, so three steps are needed rather than one flat colour. */
-  --bg: #1a1a1a;
-  --bg-band: #151515;
-  --bg-surface: #212121;
-  --bg-elevated: #282828;
+  --bg: #070707;
+  --bg-band: #0b0b0b;
+  --bg-surface: #0e0e0e;
+  --bg-elevated: #121212;
 
-  /* Text family */
-  --text: #ededed;
-  --text-secondary: #a3a3a3;
-  --text-muted: #8a8a8a;   /* 4.9:1 on --bg; #737373 measured 3.76:1, under AA */
+  /* Warm cream, not cool white. 17.6:1 on --bg. */
+  --text: #f2efe9;
+  --text-secondary: #a9a49b;
+  --text-muted: #7c776e;   /* 4.53:1 on --bg, passes AA */
 
-  /* Primary — the single dominant accent. Used for action + emphasis only,
-     so it keeps its force. */
-  --primary: #f54a5c;        /* 4.99:1 as text on --bg (was 4.44, under AA) */
-  --primary-hover: #ff6b78;
-  --primary-soft: rgba(245, 74, 92, 0.12);
-  --primary-line: rgba(245, 74, 92, 0.3);
-  --primary-glow: 0 6px 24px rgba(245, 74, 92, 0.3);
-  /* Two stops of the hero portrait's halo, kept with the accent so the
-     red is defined once. */
-  --primary-haze: rgba(245, 74, 92, 0.18);
-  --primary-haze-faint: rgba(245, 74, 92, 0.07);
+  /* Sand. 12.3:1 as text on --bg. Used sparingly: a rule, a numeral, one
+     italic phrase. An accent that shouts stops meaning anything. */
+  --primary: #e0c6a8;
+  --primary-hover: #efdcc6;
+  --primary-soft: rgba(224, 198, 168, 0.08);
+  --primary-line: rgba(224, 198, 168, 0.28);
+  --primary-glow: none;
+  --primary-haze: rgba(224, 198, 168, 0.10);
+  --primary-haze-faint: rgba(224, 198, 168, 0.04);
 
-  /* Secondary — reserved for the rare second voice. */
-  --secondary: #f54a5c;
-  --secondary-soft: rgba(245, 74, 92, 0.1);
+  --secondary: #e0c6a8;
+  --secondary-soft: rgba(224, 198, 168, 0.05);
 
-  /* Accent — hairlines and separation. */
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.13);
+  /* Hairlines do the work that borders and cards used to. */
+  --line: rgba(242, 239, 233, 0.10);
+  --line-strong: rgba(242, 239, 233, 0.18);
 
   /* ── 2. Spacing — strict 8-point scale ─────────────────────────────────── */
   --space-1: 0.5rem;   /*  8px */
@@ -69,9 +66,9 @@
   --text-5xl: clamp(2.75rem, 5vw + 1.4rem, 5rem);
 
   /* ── 4. Geometry & motion ──────────────────────────────────────────────── */
-  --radius: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
   --radius-pill: 999px;
   --container: 1180px;
 
@@ -224,8 +221,8 @@
 .chapter {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-3);
+  gap: 10px;
+  margin: 0;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   font-weight: 500;
@@ -238,20 +235,30 @@
   color: var(--primary);
 }
 
-.chapter::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+/* Small filled square, the way the reference marks a chapter. */
+.chapter-mark {
+  width: 5px;
+  height: 5px;
+  background: var(--primary);
+  flex: none;
+}
+
+.chapter-note {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .chapter-note { display: none; }
 }
 
 .section-title {
   font-family: var(--font-display), Georgia, serif;
-  font-size: var(--text-4xl);
+  font-size: var(--text-5xl);
   font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.02;
-  max-width: 18ch;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  max-width: 16ch;
 }
 
 /* The one phrase a section turns on, set in italic. Used once per heading. */
@@ -269,6 +276,8 @@
 }
 
 .section-lead {
+  font-size: var(--text-sm);
+  line-height: 1.7;
   margin-top: var(--space-2);
   font-size: var(--text-lg);
   color: var(--text-secondary);
@@ -281,15 +290,16 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .card {
-  background: var(--bg-surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  transition: border-color var(--dur) var(--ease);
 }
 
+/* Hover lifts the rule, not the box. */
 .card-interactive:hover {
-  border-color: var(--line-strong);
-  background: var(--bg-elevated);
+  border-top-color: var(--primary-line);
 }
 
 /* Hairline grid — a texture, not a decoration. Kept very low contrast. */
@@ -399,20 +409,30 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  padding: 0;
+  border: 0;
+  background: none;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.01em;
-  color: var(--text-secondary);
-  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  /* These were capsules that had to hold their shape. As plain labels they
+     should wrap, or long client names clip off the edge on a phone. */
+  white-space: normal;
+  line-height: 1.5;
+}
+
+/* Tag lists need separating now that nothing is boxed. */
+.pill + .pill::before {
+  content: '·';
+  margin-right: 6px;
+  color: var(--line-strong);
 }
 
 .pill-primary {
-  border-color: var(--primary-line);
-  background: var(--primary-soft);
+  border: 0;
+  background: none;
   color: var(--primary);
 }
 
@@ -541,7 +561,7 @@
 
 /* Ambient glow behind the hero. One light source, kept subtle. */
 .spotlight {
-  background: radial-gradient(ellipse 70% 55% at 50% -5%, rgba(245, 74, 92, 0.14), transparent 70%);
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(224, 198, 168, 0.05), transparent 72%);
 }
 
 .link-underline {
@@ -759,25 +779,24 @@
 
 /* Tech chip: logo + label. Replaces the plain text pill so the stack is
    scannable by mark rather than by reading every word. */
+/* Capsules were the last boxed thing on the page. A skill list reads better
+   as a plain list: the logo, the name, and air between them. */
 .tech-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px 5px 8px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 12px;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
   line-height: 1;
   color: var(--text-secondary);
   white-space: nowrap;
-  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease);
 }
 
 .tech-chip:hover {
-  border-color: var(--line-strong);
-  background: rgba(255, 255, 255, 0.06);
   color: var(--text);
 }
 
@@ -879,4 +898,33 @@
   );
   filter: blur(18px);
   pointer-events: none;
+}
+
+/* ── Editorial links ─────────────────────────────────────────────────────
+   Ending a project with a row of filled buttons is card-era styling. A
+   quiet underlined link with an arrow carries the same action and lets the
+   writing stay the loudest thing in the block. */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.project-link:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.project-link svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.project-link:hover svg {
+  transform: translate(2px, -2px);
 }

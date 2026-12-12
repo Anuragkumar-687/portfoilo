@@ -18,6 +18,7 @@ export function ServicesSection() {
         <SectionHeading
           index={2}
           eyebrow="Work with me"
+          note="What clients hand over."
           title="What you can hand over"
           lead="Three things clients hand me most often. Each one I take from the first conversation to something running in production."
         />

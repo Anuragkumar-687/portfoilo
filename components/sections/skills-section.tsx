@@ -27,6 +27,7 @@ export function SkillsSection() {
         <SectionHeading
           index={5}
           eyebrow="Capabilities"
+          note="Used in production, not just read about."
           title="The stack I reach for"
           lead="Grouped by the job each one does."
         />
@@ -38,7 +39,7 @@ export function SkillsSection() {
                 <h3 className="text-base font-semibold">{category.label}</h3>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">{category.note}</p>
 
-                <ul className="mt-s3 flex flex-wrap gap-1.5">
+                <ul className="mt-s3 flex flex-wrap gap-x-s3 gap-y-s2">
                   {category.skills.map((skill) => (
                     <li key={skill} className="tech-chip">
                       <TechIcon name={skill} className="h-3.5 w-3.5 shrink-0" />

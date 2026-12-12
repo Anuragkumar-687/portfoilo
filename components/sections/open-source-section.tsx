@@ -25,6 +25,7 @@ export function OpenSourceSection() {
         <SectionHeading
           index={4}
           eyebrow="Open source"
+          note="Code in repositories I do not own."
           title="Contributing to infrastructure others run in production"
           lead="Merged and ongoing pull requests to distributed-systems and cloud-native projects, written inside codebases I do not own, to standards I did not set."
           action={
