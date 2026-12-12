@@ -189,12 +189,12 @@ export const projects: Project[] = [
     title: 'Founder Membership',
     group: 'bizowl',
     subtitle: 'Revenue product, live and taking payments',
-    period: '2026',
+    period: 'September 2026',
     context: 'Client work · Bizowl (WhiteSense Pvt. Ltd.)',
     contributions: [
-      'Built the revenue engine: the paid membership that converts free users.',
-      'Integrated Razorpay end to end, so real money moves through code I wrote.',
-      'Earned Rs. 50,000 from 10+ founders on the day it launched.',
+      'Made every payment count exactly once, with Razorpay signed webhooks, idempotent transactions and a reconciliation cron.',
+      'Engineered race-free session booking with per-slot locks, so two founders can never take the same slot.',
+      'Wired email and calendar invites through BullMQ, Redis and Brevo, so booking confirmations survive a failed send.',
     ],
     metrics: [
       { value: 'Rs. 50,000', label: 'Earned on launch day' },
@@ -235,7 +235,7 @@ export const projects: Project[] = [
     title: 'StaySync',
     group: 'personal',
     subtitle: 'Role-based hostel management platform',
-    period: 'December 2025',
+    period: 'January 2026',
     contributions: [
       'Cut manual administrative work by 85% by digitising paper workflows.',
       'Engineered 10+ modules with JWT-based RBAC, Redis caching and payments.',
@@ -256,10 +256,10 @@ export const projects: Project[] = [
     title: 'QuickKart AI',
     group: 'personal',
     subtitle: 'Region-aware intelligent commerce platform',
-    period: 'November 2025',
+    period: 'December 2025',
     contributions: [
       'Built 15+ production REST APIs with auth, RBAC, pagination and search.',
-      'Wrote a recommendation engine that personalises the catalogue by region.',
+      'Wrote a region-aware recommendation engine reading 4+ behavioural signals to drive 5+ personalised modules.',
       'Kept it fast under load with Redis caching and tuned MongoDB indexing.',
     ],
     metrics: [
