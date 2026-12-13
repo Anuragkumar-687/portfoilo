@@ -98,7 +98,7 @@ export function Navbar() {
             transition={{ duration: 0.2 }}
           >
             <div
-              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+              className="absolute inset-0 bg-[rgba(23,22,20,0.4)] backdrop-blur-sm"
               onClick={() => setMenuOpen(false)}
             />
             <motion.nav

@@ -15,40 +15,42 @@
   /* ── 1. Colour system ───────────────────────────────────────────────────
      Five semantic roles. Everything else is a neutral step or an alpha of these. */
 
-  /* Background family — warm dark grey, not pure black. The page is built from
-     alternating bands, so three steps are needed rather than one flat colour. */
-  /* Warm charcoal, not black. #070707 measured well on paper but reads as a
-     flat void on a normal laptop screen: the tonal steps were a few points
-     apart and invisible, so nothing had depth. Lifted and warmed, with the
-     steps far enough apart to actually separate. */
-  --bg: #191817;
-  --bg-band: #1f1e1c;
-  --bg-surface: #232220;
-  --bg-elevated: #2a2825;
+  /* Background family — warm off-white. Five rounds of dark variants read as
+     a template; light is rarer on a developer portfolio and does not let thin
+     content hide. Warm, not blue-white, so it sits with the terracotta. */
+  --bg: #fbfaf8;
+  --bg-band: #f3f1ed;
+  --bg-surface: #f3f1ed;
+  --bg-elevated: #edeae4;
 
-  /* Warm cream, not cool white. 15.3:1 on --bg. */
-  --text: #f2efe9;
-  --text-secondary: #a9a49b;  /* 7.1:1 on --bg */
-  --text-muted: #8a857b;      /* 4.79:1 on --bg; #7c776e fell to 3.95 once
-                                 the background came up, under AA */
+  /* Near-black ink, warm. 17.3:1 on --bg. */
+  --text: #171614;
+  --text-secondary: #56534c;  /* 7.35:1 on --bg */
+  --text-muted: #6e6a61;      /* 5.16:1 on --bg. The mockup's #7d796f came to
+                                 4.16:1 against a light page, under AA. */
 
-  /* Sand. 12.3:1 as text on --bg. Used sparingly: a rule, a numeral, one
-     italic phrase. An accent that shouts stops meaning anything. */
-  --primary: #e0c6a8;
-  --primary-hover: #efdcc6;
-  --primary-soft: rgba(224, 198, 168, 0.08);
-  --primary-line: rgba(224, 198, 168, 0.28);
+  /* Terracotta. 5.29:1 as text on --bg, so it is safe for the italic phrase
+     and the metadata lines, not only for rules. Used sparingly. */
+  --primary: #b4442e;
+  --primary-hover: #9a3826;
+  --primary-soft: rgba(180, 68, 46, 0.07);
+  --primary-line: rgba(180, 68, 46, 0.30);
   --primary-glow: none;
-  --primary-haze: rgba(224, 198, 168, 0.10);
-  --primary-haze-faint: rgba(224, 198, 168, 0.04);
+  --primary-haze: rgba(180, 68, 46, 0.10);
+  --primary-haze-faint: rgba(180, 68, 46, 0.04);
 
-  --secondary: #e0c6a8;
-  --secondary-soft: rgba(224, 198, 168, 0.05);
+  --secondary: #b4442e;
+  --secondary-soft: rgba(180, 68, 46, 0.05);
 
-  /* Hairlines do the work that borders and cards used to, so they need to
-     be a touch stronger now the background is lighter. */
-  --line: rgba(242, 239, 233, 0.13);
-  --line-strong: rgba(242, 239, 233, 0.22);
+  /* Hairlines do the work that borders and cards used to. */
+  --line: rgba(23, 22, 20, 0.13);
+  --line-strong: rgba(23, 22, 20, 0.26);
+
+  /* Neutral wash for hovers, fields and chips. On a dark page these were
+     white alphas; on a light one white is invisible, so they are ink. */
+  --tint-soft: rgba(23, 22, 20, 0.035);
+  --tint: rgba(23, 22, 20, 0.055);
+  --tint-strong: rgba(23, 22, 20, 0.085);
 
   /* ── 2. Spacing — strict 8-point scale ─────────────────────────────────── */
   --space-1: 0.5rem;   /*  8px */
@@ -69,7 +71,10 @@
   --text-2xl: clamp(1.5rem, 1.2vw + 1.2rem, 2rem);
   --text-3xl: clamp(1.875rem, 2vw + 1.35rem, 2.75rem);
   --text-4xl: clamp(2.25rem, 3.4vw + 1.4rem, 4rem);
-  --text-5xl: clamp(2.75rem, 5vw + 1.4rem, 5rem);
+  /* Was 5rem, which set the headline at 80px and ran it to four lines,
+     filling the hero before a word of evidence appeared. 62px holds it
+     to three, which is what the approved comp was set at. */
+  --text-5xl: clamp(2.5rem, 4vw + 1.15rem, 3.875rem);
 
   /* ── 4. Geometry & motion ──────────────────────────────────────────────── */
   --radius: 2px;
@@ -85,21 +90,21 @@
   --dur-slow: 420ms;
 
   /* shadcn/Radix compatibility — mapped onto the system above. */
-  --background: 0 0% 10%;
-  --foreground: 0 0% 93%;
-  --card: 0 0% 13%;
-  --card-foreground: 0 0% 93%;
-  --popover: 0 0% 10%;
-  --popover-foreground: 0 0% 93%;
-  --muted: 0 0% 16%;
-  --muted-foreground: 0 0% 64%;
-  --accent: 353 86% 58%;
+  --background: 40 27% 98%;
+  --foreground: 40 7% 8%;
+  --card: 40 20% 94%;
+  --card-foreground: 40 7% 8%;
+  --popover: 40 27% 98%;
+  --popover-foreground: 40 7% 8%;
+  --muted: 40 20% 91%;
+  --muted-foreground: 40 6% 41%;
+  --accent: 10 59% 44%;
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 72% 55%;
+  --destructive: 0 72% 45%;
   --destructive-foreground: 0 0% 100%;
-  --border: 0 0% 18%;
-  --input: 0 0% 14%;
-  --ring: 353 86% 58%;
+  --border: 40 7% 86%;
+  --input: 40 10% 92%;
+  --ring: 10 59% 44%;
   --radius-shadcn: 0.75rem;
 }
 
@@ -143,8 +148,8 @@
   p { text-wrap: pretty; }
 
   ::selection {
-    background-color: rgba(245, 74, 92, 0.35);
-    color: #fff;
+    background-color: rgba(180, 68, 46, 0.20);
+    color: var(--text);
   }
 
   :focus-visible {
@@ -156,11 +161,11 @@
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--tint-strong);
     border-radius: 99px;
     border: 3px solid var(--bg);
   }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(23, 22, 20, 0.22); }
 
   /* Guidebook §7 — motion should guide attention, never fight the reader. */
   @media (prefers-reduced-motion: reduce) {
@@ -314,8 +319,8 @@
 /* Hairline grid — a texture, not a decoration. Kept very low contrast. */
 .grid-texture {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    linear-gradient(rgba(23, 22, 20, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 22, 20, 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 20%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 20%, transparent 75%);
@@ -384,24 +389,26 @@
 }
 
 .btn-primary {
-  background: var(--primary);
-  /* Dark label, not white: 5.49:1 against the accent, where white gave 3.92. */
-  color: #260209;
+  /* Ink, not the accent. In the comp the solid button was near-black and the
+     terracotta was kept for the italic, the rules and the numerals; an accent
+     button next to accent text spends the colour twice. 17.3:1. */
+  background: var(--text);
+  color: var(--bg);
   border: 1px solid transparent;
   font-weight: 600;
   box-shadow: var(--primary-glow);
 }
 
-.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:hover { background: #2e2b27; }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--tint);
   color: var(--text);
   border: 1px solid var(--line);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--tint-strong);
   border-color: var(--line-strong);
 }
 
@@ -411,7 +418,7 @@
   border: 1px solid transparent;
 }
 
-.btn-ghost:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+.btn-ghost:hover { color: var(--text); background: var(--tint-soft); }
 
 /* Pill — used for tags, stack chips, statuses. */
 .pill {
@@ -451,7 +458,7 @@
 
 .field {
   width: 100%;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--tint-soft);
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--text);
@@ -464,7 +471,7 @@
 
 .field:focus {
   border-color: var(--primary-line);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--tint);
 }
 
 .field::placeholder { color: var(--text-muted); }
@@ -491,7 +498,7 @@
   transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
-.nav-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+.nav-link:hover { color: var(--text); background: var(--tint-soft); }
 .nav-link[data-active='true'] { color: var(--text); }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -570,7 +577,7 @@
 
 /* Ambient glow behind the hero. One light source, kept subtle. */
 .spotlight {
-  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(224, 198, 168, 0.05), transparent 72%);
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(180, 68, 46, 0.05), transparent 72%);
 }
 
 .link-underline {
@@ -595,8 +602,8 @@
   z-index: 200;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--primary);
-  color: #260209;
+  background: var(--text);
+  color: var(--bg);
   font-size: var(--text-sm);
   font-weight: 600;
   transition: top var(--dur) var(--ease);
@@ -632,16 +639,16 @@
   padding: 6px 6px 6px 8px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-strong);
-  background: rgba(22, 22, 22, 0.94);
+  background: rgba(251, 250, 248, 0.88);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 24px rgba(23, 22, 20, 0.07);
   transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
 .nav-shell[data-scrolled='true'] {
-  background: rgba(18, 18, 18, 0.97);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+  background: rgba(251, 250, 248, 0.96);
+  box-shadow: 0 10px 34px rgba(23, 22, 20, 0.11);
 }
 
 .nav-link {
@@ -650,7 +657,7 @@
 
 .nav-link[data-active='true'] {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--tint-strong);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

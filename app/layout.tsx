@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Instrument_Serif } from 'next/font/google';
+import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
 import { siteConfig, siteUrl } from '@/lib/constants';
 
 /**
@@ -19,11 +19,16 @@ const inter = Inter({
  * generated page lands on; setting the display type in a serif against
  * monospace labels is what makes the page read as designed rather than
  * assembled. Used only for the h1 and section titles.
+ *
+ * Newsreader rather than Instrument Serif, which has become the house face of
+ * template and generated sites and so reads as the opposite of designed. This
+ * one is a variable font with a real optical-size axis, so the headline is set
+ * in display cuts and the smaller titles in text cuts, from one file.
  */
-const instrumentSerif = Instrument_Serif({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: '400',
   style: ['normal', 'italic'],
+  axes: ['opsz'],
   variable: '--font-display',
   display: 'swap',
 });
@@ -99,8 +104,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#08090b',
-  colorScheme: 'dark',
+  themeColor: '#fbfaf8',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
@@ -145,7 +150,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} dark`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
       suppressHydrationWarning
     >
       <head>
