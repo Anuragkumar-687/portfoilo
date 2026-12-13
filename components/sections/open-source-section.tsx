@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitPullRequest } from 'lucide-react';
+import { ArrowUpRight, GitPullRequest, Star } from 'lucide-react';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { openSource, siteConfig } from '@/lib/constants';
@@ -40,7 +40,7 @@ export function OpenSourceSection() {
           }
         />
 
-        <div className="grid gap-s3 md:grid-cols-2">
+        <div className="grid gap-s3 md:grid-cols-2 lg:grid-cols-3">
           {openSource.map((project) => (
             <Reveal key={project.name}>
               <a
@@ -61,6 +61,13 @@ export function OpenSourceSection() {
                     </h3>
                     <p className="mt-1 flex flex-wrap items-center gap-x-s2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                       <span className="text-[var(--primary)]">{project.prs}</span>
+                      {project.stars !== undefined && (
+                        <span className="inline-flex items-center gap-1">
+                          <Star className="h-3 w-3 fill-current" aria-hidden />
+                          {project.stars.toLocaleString('en-US')}
+                        </span>
+                      )}
+                      {project.repos && <span>{project.repos}</span>}
                       <span>{project.period}</span>
                     </p>
                   </div>

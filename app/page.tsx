@@ -5,7 +5,6 @@ import { MotionLayer } from '@/components/ui/motion-layer';
 import { HeroSection } from '@/components/sections/hero-section';
 import { ExperienceSection } from '@/components/sections/experience-section';
 import { ProjectsSection } from '@/components/sections/projects-section';
-import { QuoteSection } from '@/components/sections/quote-section';
 import { OpenSourceSection } from '@/components/sections/open-source-section';
 import { SkillsSection } from '@/components/sections/skills-section';
 import { ServicesSection } from '@/components/sections/services-section';
@@ -36,11 +35,9 @@ export default function Home() {
           <ProjectsSection />
         </div>
 
-        {/* The offer, while the work is still fresh */}
+        {/* The offer, while the work is still fresh. Kept because the page
+            serves prospective clients as well as recruiters. */}
         <ServicesSection />
-
-        {/* A pause between chapters */}
-        <QuoteSection />
 
         {/* Credibility: real teams, real deadlines */}
         <ExperienceSection />

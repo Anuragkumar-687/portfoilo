@@ -28,10 +28,15 @@ export function MotionLayer() {
     // The single biggest contributor to a site feeling "designed" rather than
     // "built". Driven off GSAP's ticker so scroll position and ScrollTrigger
     // never disagree.
+    // A longer glide with a slightly damped wheel. At 1.05 the page kept up
+    // with the mouse rather than carrying it; the extra weight is what reads
+    // as "smooth" rather than merely "animated". Touch is left alone, because
+    // damping a thumb-flick feels broken.
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.25,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      wheelMultiplier: 0.9,
       touchMultiplier: 1.8,
     });
 

@@ -17,7 +17,7 @@ export function ExperienceSection() {
           eyebrow="Experience"
           note="Inside real engineering teams."
           title="Shipped inside real engineering teams"
-          lead="Two internships on production codebases: four live apps, 50+ merged pull requests, and the security and reliability bugs nobody else had caught."
+          lead="Two internships on production codebases: four live apps, 78 merged pull requests, and the security and reliability bugs nobody else had caught."
         />
 
         <div className="relative">

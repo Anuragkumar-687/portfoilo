@@ -28,7 +28,7 @@ export function SectionHeading({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-s5 md:mb-s6">
+    <div className="mb-s4 md:mb-s5">
       {/* Marker row, sitting on its own rule. */}
       <Reveal>
         <div className="flex items-center justify-between gap-s3 border-t border-[var(--line)] pt-s2">
@@ -47,7 +47,7 @@ export function SectionHeading({
       </Reveal>
 
       {/* Title left, supporting sentence right. */}
-      <div className="mt-s4 grid gap-s3 md:mt-s5 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-s5">
+      <div className="mt-s3 grid gap-s3 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-s5">
         <Reveal>
           <h2 className="section-title">{title}</h2>
         </Reveal>
