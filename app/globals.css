@@ -17,15 +17,20 @@
 
   /* Background family — warm dark grey, not pure black. The page is built from
      alternating bands, so three steps are needed rather than one flat colour. */
-  --bg: #070707;
-  --bg-band: #0b0b0b;
-  --bg-surface: #0e0e0e;
-  --bg-elevated: #121212;
+  /* Warm charcoal, not black. #070707 measured well on paper but reads as a
+     flat void on a normal laptop screen: the tonal steps were a few points
+     apart and invisible, so nothing had depth. Lifted and warmed, with the
+     steps far enough apart to actually separate. */
+  --bg: #191817;
+  --bg-band: #1f1e1c;
+  --bg-surface: #232220;
+  --bg-elevated: #2a2825;
 
-  /* Warm cream, not cool white. 17.6:1 on --bg. */
+  /* Warm cream, not cool white. 15.3:1 on --bg. */
   --text: #f2efe9;
-  --text-secondary: #a9a49b;
-  --text-muted: #7c776e;   /* 4.53:1 on --bg, passes AA */
+  --text-secondary: #a9a49b;  /* 7.1:1 on --bg */
+  --text-muted: #8a857b;      /* 4.79:1 on --bg; #7c776e fell to 3.95 once
+                                 the background came up, under AA */
 
   /* Sand. 12.3:1 as text on --bg. Used sparingly: a rule, a numeral, one
      italic phrase. An accent that shouts stops meaning anything. */
@@ -40,9 +45,10 @@
   --secondary: #e0c6a8;
   --secondary-soft: rgba(224, 198, 168, 0.05);
 
-  /* Hairlines do the work that borders and cards used to. */
-  --line: rgba(242, 239, 233, 0.10);
-  --line-strong: rgba(242, 239, 233, 0.18);
+  /* Hairlines do the work that borders and cards used to, so they need to
+     be a touch stronger now the background is lighter. */
+  --line: rgba(242, 239, 233, 0.13);
+  --line-strong: rgba(242, 239, 233, 0.22);
 
   /* ── 2. Spacing — strict 8-point scale ─────────────────────────────────── */
   --space-1: 0.5rem;   /*  8px */

@@ -40,7 +40,7 @@ export function OpenSourceSection() {
           }
         />
 
-        <div className="grid gap-s3 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-s3 md:grid-cols-2">
           {openSource.map((project) => (
             <Reveal key={project.name}>
               <a
